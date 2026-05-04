@@ -129,7 +129,7 @@ public class Stanza {
     	int nessuno = 0;
     	for (String direzione : this.direzioni)
     		if (direzione!=null)
-    			risultato.append(" " + direzione);
+    			risultato.append("[" + direzione+"] " );
     	risultato.append("\nAttrezzi nella stanza: ");
     	for (Attrezzo attrezzo : this.attrezzi) {
     		if(attrezzo != null) {

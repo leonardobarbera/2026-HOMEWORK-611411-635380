@@ -65,5 +65,9 @@ public class Partita {
 	public void setFinita() {
 		this.finita = true;
 	}
+	
+	public boolean giocatoreIsVivo() {
+		return this.giocatore.getCfu() > 0;	
+	}
 
 }
