@@ -1,39 +1,38 @@
 package it.uniroma3.diadia;
-
+import java.util.*;
 public class IOSimulator implements IO {
 
-    private String[] righeDaLeggere;
-    private String[] messaggiProdotti;
+    private List<String> righeDaLeggere;
+    private List<String> messaggiProdotti;
 
-    private int indiceRigheDaLeggere;
-    private int indiceMessaggiProdotti;
-
-    public IOSimulator(String[] righeDaLeggere) {
-        this.righeDaLeggere = righeDaLeggere;
-        this.messaggiProdotti = new String[100];
-
-        this.indiceRigheDaLeggere = 0;
-        this.indiceMessaggiProdotti = 0;
+    public IOSimulator(List<String> righeDaLeggere) {
+        this.righeDaLeggere = new LinkedList<>(righeDaLeggere);
+        this.messaggiProdotti = new LinkedList<>();
     }
 
     @Override
     public void mostraMessaggio(String messaggio) {
-        this.messaggiProdotti[this.indiceMessaggiProdotti] = messaggio;
-        this.indiceMessaggiProdotti++;
+        this.messaggiProdotti.add(messaggio);
     }
 
     @Override
     public String leggiRiga() {
-        String riga = this.righeDaLeggere[this.indiceRigheDaLeggere];
-        this.indiceRigheDaLeggere++;
-        return riga;
+    	 if (this.righeDaLeggere.isEmpty()) {
+             return "fine";
+         }
+
+         return this.righeDaLeggere.remove(0);
     }
 
     public String getMessaggioProdotto(int indice) {
-        return this.messaggiProdotti[indice];
+        return this.messaggiProdotti.get(indice);
     }
 
     public int getNumeroMessaggiProdotti() {
-        return this.indiceMessaggiProdotti;
+        return this.messaggiProdotti.size();
+    }
+    
+    public List<String> getMessaggiProdotti(){
+    	return this.messaggiProdotti;
     }
 }

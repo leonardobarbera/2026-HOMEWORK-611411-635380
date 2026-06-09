@@ -18,31 +18,31 @@ class testFabbricaDiComandiFisarmonica {
 	@Test
 	void testcomandoAiuto() {
 		comando = factory.costruisciComando("aiuto");
-		assertEquals("ComandoAiuto", comando.getNome(),"comandoAiuto has failed");
+		assertEquals("AIUTO", comando.getNome(),"comandoAiuto has failed");
 	}
 	
 	@Test
 	void testcomandoFine() {
 		comando = factory.costruisciComando("fine");
-		assertEquals("ComandoFine", comando.getNome(),"comandoFine has failed");
+		assertEquals("FINE", comando.getNome(),"comandoFine has failed");
 	}
 	
 	@Test
 	void testcomandoGuarda() {
 		comando = factory.costruisciComando("guarda");
-		assertEquals("ComandoGuarda", comando.getNome(),"comandoGuarda has failed");
+		assertEquals("GUARDA", comando.getNome(),"comandoGuarda has failed");
 	}
 	
 	@Test
 	void testComandoNonValido() {
 		comando = factory.costruisciComando("salta");
-		assertEquals("ComandoNonValido", comando.getNome());
+		assertEquals("NONVALIDO", comando.getNome());
 	}
 	
 	@Test
 	void testcomandoPosa() {
 		comando = factory.costruisciComando("posa osso");
-		assertEquals("ComandoPosa", comando.getNome(),"comandoPosa has failed");
+		assertEquals("POSA", comando.getNome(),"comandoPosa has failed");
 	}
 	
 	@Test
@@ -54,7 +54,7 @@ class testFabbricaDiComandiFisarmonica {
 	@Test
 	void testcomandoPrendi() {
 		comando = factory.costruisciComando("prendi spada");
-		assertEquals("ComandoPrendi", comando.getNome(),"comandoPrendi has failed");
+		assertEquals("PRENDI", comando.getNome(),"comandoPrendi has failed");
 	}
 	
 	@Test
@@ -66,7 +66,7 @@ class testFabbricaDiComandiFisarmonica {
 	@Test
 	void testcomandoVai() {
 		comando = factory.costruisciComando("vai sud");
-		assertEquals("ComandoVai", comando.getNome(),"comandoVai has failed");
+		assertEquals("VAI", comando.getNome(),"comandoVai has failed");
 	}
 	
 	@Test

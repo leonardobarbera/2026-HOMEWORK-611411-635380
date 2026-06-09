@@ -36,6 +36,11 @@ class testStanzaMagica {
 	}
 	
 	@Test
+	void testattrezzoOriginaleNonPresenteDopoTrasformazione() {
+		assertNull(this.stanza.getAttrezzo("clava"),"attrezzoOriginaleNonPresenteDopoTrasformazione has failed");
+	}
+	
+	@Test
 	void testpesoAttrezzoSogliaNonSuperata() {
 		assertEquals(5,this.stanza.getAttrezzo("spada").getPeso(),"pesoAttrezzoSogliaNonSuperata has failed");
 	}
@@ -44,6 +49,8 @@ class testStanzaMagica {
 	void testpesoAttrezzoSogliaSuperata() {
 		assertEquals(6,this.stanza.getAttrezzo("avalc").getPeso(),"pesoAttrezzoSogliaSuperata has failed");
 	}
+	
+	
 
 
 }

@@ -1,5 +1,5 @@
 package it.uniroma3.diadia;
-
+import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -11,7 +11,14 @@ class testIOSimulator {
 
     @BeforeEach
     void setUp() throws Exception {
-        this.io = new IOSimulator(new String[] {"vai nord", "prendi chiave", "fine"});
+    	List<String> comandi= new LinkedList<>();
+       
+    	comandi.add("vai nord");
+        comandi.add("prendi chiave");
+        comandi.add("fine");
+    	
+        this.io = new IOSimulator(comandi);
+    
     }
 
     @Test

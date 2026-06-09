@@ -36,7 +36,7 @@ class testPartita {
 	
 	@Test
 	void testisFinitaStanzaVincente() {
-		this.partita.setStanzaCorrente(this.partita.getLabirinto().getUscita());
+		this.partita.setStanzaCorrente(this.partita.getLabirinto().getStanzaVincente());
 		assertTrue(this.partita.isFinita(),"isFinitaStanzaVincente has finished");
 
 	}
@@ -45,7 +45,7 @@ class testPartita {
 	
 	@Test
 	void testvintaTrue() {
-		this.partita.setStanzaCorrente(this.partita.getLabirinto().getUscita());
+		this.partita.setStanzaCorrente(this.partita.getLabirinto().getStanzaVincente());
 		assertTrue(this.partita.vinta(),"vintaTrue has finished");
 	}
 	@Test

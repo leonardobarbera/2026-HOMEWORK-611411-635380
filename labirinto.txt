@@ -1,0 +1,9 @@
+Stanze: Atrio, Biblioteca
+StanzeBuie: LaboratorioCampus lanterna
+StanzeBloccate: AulaN10 nord chiave
+StanzeMagiche: AulaN11 3
+Inizio: Atrio
+Vincente: Biblioteca
+Attrezzi: lanterna 3 Atrio, osso 1 Atrio, chiave 1 LaboratorioCampus
+Uscite: Atrio nord Biblioteca, Atrio est AulaN11, Atrio sud AulaN10, Atrio ovest LaboratorioCampus, AulaN11 est LaboratorioCampus, AulaN11 ovest Atrio, AulaN10 nord Atrio, AulaN10 est AulaN11, AulaN10 ovest LaboratorioCampus, LaboratorioCampus est Atrio, LaboratorioCampus ovest AulaN11, Biblioteca sud Atrio
+Personaggi: cane Fido Atrio osso chiave 1, mago Merlino LaboratorioCampus bacchetta 2, strega Amelie AulaN11

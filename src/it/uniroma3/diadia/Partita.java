@@ -1,4 +1,5 @@
 package it.uniroma3.diadia;
+
 import it.uniroma3.diadia.ambienti.Labirinto;
 import it.uniroma3.diadia.ambienti.Stanza;
 import it.uniroma3.diadia.giocatore.Giocatore;
@@ -6,7 +7,7 @@ import it.uniroma3.diadia.giocatore.Giocatore;
 /**
  * Questa classe modella una partita del gioco
  *
- * @author  docente di POO
+ * @author docente di POO
  * @see Stanza
  * @version base
  */
@@ -18,14 +19,30 @@ public class Partita {
 	private Labirinto labirinto;
 	private Giocatore giocatore;
 	
-	public Partita(){
-		this.labirinto = new Labirinto();
-		this.stanzaCorrente = labirinto.getEntrata();
-		this.finita = false;
-		this.giocatore = new Giocatore();
+	public Partita() {
+		this(creaLabirintoDaFile());
+	}
+	
+	private static Labirinto creaLabirintoDaFile() {
+		try {
+			return new Labirinto("labirinto.txt");
+		} catch (Exception e) {
+			throw new RuntimeException("Errore nel caricamento del labirinto da file", e);
+		}
+	}
+	
+	public Partita(Labirinto labirinto) {
+		this.labirinto = labirinto;
+	    this.stanzaCorrente = labirinto.getStanzaIniziale();
+	    this.finita = false;
+	    this.giocatore = new Giocatore();
+	}
+	
+	public void setLabirinto(Labirinto labirinto) {
+		this.labirinto = labirinto;
+		this.stanzaCorrente = labirinto.getStanzaIniziale();
 	}
 
-	
 	public void setStanzaCorrente(Stanza stanzaCorrente) {
 		this.stanzaCorrente = stanzaCorrente;
 	}
@@ -42,26 +59,14 @@ public class Partita {
 		return this.giocatore;
 	}
 	
-	/**
-	 * Restituisce vero se e solo se la partita e' stata vinta
-	 * @return vero se partita vinta
-	 */
 	public boolean vinta() {
-		return this.getStanzaCorrente()== this.labirinto.getUscita();
+		return this.getStanzaCorrente() == this.labirinto.getStanzaVincente();
 	}
 
-	/**
-	 * Restituisce vero se e solo se la partita e' finita
-	 * @return vero se partita finita
-	 */
 	public boolean isFinita() {
 		return finita || vinta() || (this.giocatore.getCfu() == 0);
 	}
 
-	/**
-	 * Imposta la partita come finita
-	 *
-	 */
 	public void setFinita() {
 		this.finita = true;
 	}
@@ -69,5 +74,4 @@ public class Partita {
 	public boolean giocatoreIsVivo() {
 		return this.giocatore.getCfu() > 0;	
 	}
-
 }

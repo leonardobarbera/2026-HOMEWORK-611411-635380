@@ -15,7 +15,7 @@ public class StanzaBuia extends Stanza {
 		if(this.hasAttrezzo(nomeAttrezzo)) {
 			return super.toString();
 		}
-		return "qui c'è buio pesto";
+		return "qui c'è buio pesto...prova ad illuminare la stanza lasciando qualcosa che la illumini";
 	}
 
 }

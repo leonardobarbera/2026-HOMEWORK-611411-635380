@@ -2,39 +2,53 @@ package it.uniroma3.diadia.ambienti;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class testLabirinto {
 	
-	private final Stanza stanza_iniziale = new Stanza("Atrio");
-	private final Stanza stanza_diversa = new Stanza("Stanza diversa");
-	private final Stanza stanza_finale = new Stanza("Biblioteca");
-	private final Labirinto labirinto = new Labirinto();
+	private Stanza stanza_iniziale;
+	private Stanza stanza_diversa;
+	private Stanza stanza_finale;
+	private Labirinto labirinto;
 	
-	
-	//Test per il metodo get entrata
+	@BeforeEach
+	void setUp() throws Exception {
+		this.stanza_iniziale = new Stanza("Atrio");
+		this.stanza_diversa = new Stanza("Stanza diversa");
+		this.stanza_finale = new Stanza("Biblioteca");
 
+		this.labirinto = Labirinto.newBuilder()
+				.addStanzaIniziale("Atrio")
+				.addStanzaVincente("Biblioteca")
+				.getLabirinto();
+	}
+	
 	@Test
 	void testgetEntrata() {
-		assertEquals(this.stanza_iniziale.getNome(),this.labirinto.getEntrata().getNome(),"getEntrata has failed");
+		assertEquals(this.stanza_iniziale.getNome(),
+				this.labirinto.getStanzaIniziale().getNome(),
+				"getEntrata has failed");
 	}
 	
 	@Test
 	void testgetEntrataSbagliata() {
-		assertNotEquals(this.stanza_diversa.getNome(),this.labirinto.getEntrata().getNome(),"getEntrataSbagliata has failed");
+		assertNotEquals(this.stanza_diversa.getNome(),
+				this.labirinto.getStanzaIniziale().getNome(),
+				"getEntrataSbagliata has failed");
 	}
-	
-	//Test per il metodo get uscita
 	
 	@Test
 	void testgetUscita() {
-		assertEquals(this.stanza_finale.getNome(),this.labirinto.getUscita().getNome(),"getUscita has failed");
+		assertEquals(this.stanza_finale.getNome(),
+				this.labirinto.getStanzaVincente().getNome(),
+				"getUscita has failed");
 	}
 	
 	@Test
 	void testgetUscitaSbagliata() {
-		assertNotEquals(this.stanza_diversa.getNome(),this.labirinto.getUscita().getNome(),"getUscitaSbagliata has failed");
+		assertNotEquals(this.stanza_diversa.getNome(),
+				this.labirinto.getStanzaVincente().getNome(),
+				"getUscitaSbagliata has failed");
 	}
-	
-
 }

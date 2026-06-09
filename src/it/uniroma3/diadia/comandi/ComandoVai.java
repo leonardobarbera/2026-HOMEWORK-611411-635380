@@ -1,47 +1,43 @@
 package it.uniroma3.diadia.comandi;
+
 import it.uniroma3.diadia.Partita;
+import it.uniroma3.diadia.ambienti.Direzione;
 import it.uniroma3.diadia.ambienti.Stanza;
 
-public class ComandoVai implements Comando {
-	private String direzione;
+public class ComandoVai extends AbstractComando {
 
-	/*esecuzione del comando*/
-	
-	@Override
-	public void esegui(Partita partita) {
-	    Stanza stanzaCorrente = partita.getStanzaCorrente();
-	    Stanza prossimaStanza = null;
-	   
+    @Override
+    public void esegui(Partita partita) {
+     
 
-	    if (this.direzione == null) {
-	        System.out.println("Dove vuoi andare? Devi specificare una direzione");
-	        return;
-	    }
+        if (this.getParametro()== null) {
+            System.out.println("Dove vuoi andare? Devi specificare una direzione");
+            return;
+        }
 
-	    prossimaStanza = stanzaCorrente.getStanzaAdiacente(this.direzione);
+       Direzione direzione = Direzione.daStringa(this.getParametro());
 
-	    if (prossimaStanza == null) {
-	        System.out.println("Direzione inesistente");
-	        return;
-	    }
+        if (direzione== null) {
+            System.out.println("Direzione inesistente");
+            return;
+        }
 
-	    partita.setStanzaCorrente(prossimaStanza);
-	    System.out.println(partita.getStanzaCorrente().getNome());
-	    partita.getGiocatore().setCfu(partita.getGiocatore().getCfu() - 1);
-	}
-	
-	@Override
-	public void setParametro(String parametro) {
-		this.direzione = parametro;
-	}
+        Stanza stanzaAdiacente = partita.getStanzaCorrente().getStanzaAdiacente(direzione);
+        
+        if(stanzaAdiacente == null) {
+        	System.out.println("Direzione inesistente");
+			return;
+        }
+        if(stanzaAdiacente.equals(partita.getStanzaCorrente())) {
+        	System.out.println("Non puoi andare in quella direzione");
+			return;
+        }
+        
+        partita.setStanzaCorrente(stanzaAdiacente);
+        partita.getGiocatore().setCfu(partita.getGiocatore().getCfu() - 1);
+        
+        System.out.println(partita.getStanzaCorrente().getDescrizione());
+    }
 
-	@Override
-	public String getNome() {
-		return "ComandoVai";
-	}
-
-	@Override
-	public String getParametro() {
-		return this.direzione;
-	}
+    
 }

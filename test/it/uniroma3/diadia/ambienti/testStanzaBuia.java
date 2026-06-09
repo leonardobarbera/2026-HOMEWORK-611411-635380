@@ -22,16 +22,17 @@ class testStanzaBuia {
 	void teststanzaBuiaConAttrezzo() {
 		
 		stanza_buia.addAttrezzo(lanterna);
-		Stanza stanza_normale = new Stanza("stanza_buia");
-		stanza_normale.addAttrezzo(lanterna);
+		String descrizione = stanza_buia.getDescrizione();
+		assertFalse(descrizione.contains("buio pesto"),"stanzaBuiaConAttrezzo has failed" );
+		assertTrue(descrizione.contains("lanterna"),"stanzaBuiaConAttrezzo has failed");
+		assertTrue(descrizione.contains("stanza_buia"),"stanzaBuiaConAttrezzo has failed");
 		
-		assertEquals(stanza_normale.getDescrizione(), stanza_buia.getDescrizione(),"stanzaBuiaConAttrezzo has failed" );
 		
 	}
 	
 	@Test
 	void teststanzaBuiaSenzaAttrezzo() {
-		assertEquals("qui c'è buio pesto", stanza_buia.getDescrizione(),"stanzaBuiaSenzaAttrezzo has failed" );
+		assertEquals("qui c'è buio pesto...prova ad illuminare la stanza lasciando qualcosa che la illumini", stanza_buia.getDescrizione(),"stanzaBuiaSenzaAttrezzo has failed" );
 	}
 	
 	@Test
@@ -40,7 +41,7 @@ class testStanzaBuia {
 		Attrezzo occhiali = new Attrezzo ("occhiali",1);
 		this.stanza_buia.addAttrezzo(occhiali);
 		
-		assertEquals("qui c'è buio pesto", stanza_buia.getDescrizione(),"stanzaBuiaNessunAttrezzoIllumina has failed" );
+		assertEquals("qui c'è buio pesto...prova ad illuminare la stanza lasciando qualcosa che la illumini", stanza_buia.getDescrizione(),"stanzaBuiaNessunAttrezzoIllumina has failed" );
 	
 	}
 

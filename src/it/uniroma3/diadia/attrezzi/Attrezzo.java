@@ -1,6 +1,7 @@
 package it.uniroma3.diadia.attrezzi;
-import it.uniroma3.diadia.ambienti.Stanza;
+import java.util.*;
 
+import it.uniroma3.diadia.ambienti.Stanza;
 /**
  * Una semplice classe che modella un attrezzo.
  * Gli attrezzi possono trovarsi all'interno delle stanze
@@ -49,5 +50,22 @@ public class Attrezzo {
 	public String toString() {
 		return this.getNome()+" ("+this.getPeso()+"kg)";
 	}
-
+	
+	public void setPeso(Integer peso) {
+		this.peso = peso;
+	}
+	
+	@Override
+	public boolean equals(Object o) {
+		if(o == null) return false;
+		if(!(o instanceof Attrezzo)) return false;
+		
+		Attrezzo altro = (Attrezzo)o;
+		return this.getNome().equals(altro.getNome());
+	}
+	
+	@Override
+	public int hashCode() {
+		return Objects.hash(this.nome);
+	}
 }

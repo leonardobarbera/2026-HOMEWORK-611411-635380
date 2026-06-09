@@ -1,19 +1,21 @@
 package it.uniroma3.diadia.ambienti;
 
 public class StanzaBloccata extends Stanza{
-	private String direzione;
+	private Direzione direzione;
 	private String nomeAttrezzo;
 	
 	public StanzaBloccata(String nome,String direzione, String nomeAttrezzo ) {
 		super(nome);
-		this.direzione = direzione;
+		this.direzione = Direzione.daStringa(direzione);
 		this.nomeAttrezzo = nomeAttrezzo;
 	}
 	
 	
 	@Override 
-	public Stanza getStanzaAdiacente(String dir) {
-		 
+	public Stanza getStanzaAdiacente(Direzione dir){
+		
+		if(dir == null) return this;
+		
 		if(this.direzione.equals(dir) && !this.hasAttrezzo(nomeAttrezzo)) {
 			 return this;
 		 }

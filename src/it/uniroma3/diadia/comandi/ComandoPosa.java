@@ -1,40 +1,29 @@
 package it.uniroma3.diadia.comandi;
+
 import it.uniroma3.diadia.Partita;
+import it.uniroma3.diadia.attrezzi.Attrezzo;
 
-public class ComandoPosa implements Comando {
+public class ComandoPosa extends AbstractComando {
 
-	private String nomeAttrezzo;
-	
-	@Override
-	public void esegui(Partita partita) {
-		if(partita.getGiocatore().getBorsa().hasAttrezzo(nomeAttrezzo)) {
-			partita.getStanzaCorrente().addAttrezzo(partita.getGiocatore().getBorsa().getAttrezzo(nomeAttrezzo));
-			partita.getGiocatore().prendiAttrezzoBorsa(nomeAttrezzo);
-			System.out.println("Attrezzo posato");
-			
-		}
-		else {
-			System.out.println("Attrezzo non presente nella borsa");
-		}
-	}
-	
-	
-	@Override
-	public void setParametro(String parametro) {
-		this.nomeAttrezzo = parametro;
-		
-	}
+    @Override
+    public void esegui(Partita partita) {
+        if (this.getParametro() == null) {
+            System.out.println("Che attrezzo vuoi posare?");
+            return;
+        }
 
+        Attrezzo attrezzo = partita.getGiocatore().getBorsa().getAttrezzo(this.getParametro());
 
-	@Override
-	public String getNome() {
-		return "ComandoPosa";
-	}
+        if (attrezzo == null) {
+            System.out.println("Non hai questo attrezzo nella borsa");
+            return;
+        }
 
+        partita.getGiocatore().getBorsa().removeAttrezzo(this.getParametro());
+        partita.getStanzaCorrente().addAttrezzo(attrezzo);
 
-	@Override
-	public String getParametro() {
-		return this.nomeAttrezzo;
-	}
+        System.out.println("Hai posato: " + attrezzo.getNome());
+    }
 
-}
+  
+}		

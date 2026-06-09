@@ -18,9 +18,11 @@ class StanzaMagica extends Stanza {
 	
 	@Override
 	public boolean addAttrezzo(Attrezzo attrezzo) {
+		if(attrezzo == null) return false;
 		
 		this.contatoreAttrezziPosati++;
-		if (this.contatoreAttrezziPosati>this.sogliaMagica)
+		
+		if (this.contatoreAttrezziPosati > this.sogliaMagica)
 		attrezzo = this.modificaAttrezzo(attrezzo);
 		return super.addAttrezzo(attrezzo);
 		
@@ -35,5 +37,9 @@ class StanzaMagica extends Stanza {
 		attrezzo = new Attrezzo(nomeInvertito.toString(),pesoX2);
 		return attrezzo;
 		
+	}
+	
+	public boolean isMagica() {
+		return true;
 	}
 }
